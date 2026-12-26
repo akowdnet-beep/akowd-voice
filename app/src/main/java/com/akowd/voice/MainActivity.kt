@@ -156,7 +156,7 @@ class MainActivity:Activity(){
    .setUseHardwareNoiseSuppressor(true)
    .setAudioSource(android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION)
    .createAudioDeviceModule()
-  factory=PeerConnectionFactory.builder().setAudioDeviceModule(adm).createPeerConnectionFactory()
+  factory=PeerConnectionFactory.builder{}.setAudioDeviceModule(adm).createPeerConnectionFactory()
  }
  private fun audioConstraints()=MediaConstraints().apply{
   mandatory.add(MediaConstraints.KeyValuePair("googEchoCancellation","true"))

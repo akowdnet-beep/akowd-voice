@@ -36,7 +36,7 @@ class MainActivity:Activity(){
  private var callRef:DocumentReference?=null;private var isCaller=false;private var inCall=false;private var muted=false;private var speaker=false
  private var listeners=mutableListOf<ListenerRegistration>()
  private var incomingDoc:DocumentSnapshot?=null;private var ringtone:Ringtone?=null
- private var pending:(()=>Unit)?=null
+ private var pending:(() -> Unit)?=null
  private val green=Color.rgb(11,122,85);private val dark=Color.rgb(20,28,36);private val gray=Color.rgb(100,112,125)
  override fun onCreate(b:Bundle?){
   super.onCreate(b);window.decorView.layoutDirection=View.LAYOUT_DIRECTION_RTL;buildUi();signIn()

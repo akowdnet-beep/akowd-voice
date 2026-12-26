@@ -192,7 +192,6 @@ class MainActivity:Activity(){
     }
    }
    override fun onAddStream(stream:MediaStream){stream.audioTracks.forEach{it.setEnabled(true)}}
-   override fun onTrack(r:RtpReceiver){(r.track()as? AudioTrack)?.setEnabled(true)}
    override fun onSignalingChange(s:PeerConnection.SignalingState){}
    override fun onIceConnectionChange(s:PeerConnection.IceConnectionState){}
    override fun onIceConnectionReceivingChange(r:Boolean){}

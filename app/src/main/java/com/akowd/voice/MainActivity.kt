@@ -147,17 +147,7 @@ class MainActivity:Activity(){
   if(res.isNotEmpty()&&res[0]==PackageManager.PERMISSION_GRANTED)pending?.invoke() else toast("يلزم إذن الميكروفون للمكالمات")
   val opts=PeerConnectionFactory.InitializationOptions.builder(this).createInitializationOptions()
  }
- private fun ensureFactory(){
-  if(factory!=null)return
-  val opts=PeerConnectionFactory.InitializationOptions.builder(this).createInitializationOptions()
-  PeerConnectionFactory::class.java.getMethod("initialize",opts.javaClass).invoke(null,opts)
-  val adm=JavaAudioDeviceModule.builder(this)
-   .setUseHardwareAcousticEchoCanceler(true)
-   .setUseHardwareNoiseSuppressor(true)
-   .setAudioSource(android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION)
-   .createAudioDeviceModule()
-  factory=PeerConnectionFactory.builder{}.setAudioDeviceModule(adm).createPeerConnectionFactory()
- }
+ private fun ensureFactory(){if(factory==null)factory=WebRtcFactory.create(this)}
  private fun audioConstraints()=MediaConstraints().apply{
   mandatory.add(MediaConstraints.KeyValuePair("googEchoCancellation","true"))
   mandatory.add(MediaConstraints.KeyValuePair("googNoiseSuppression","true"))

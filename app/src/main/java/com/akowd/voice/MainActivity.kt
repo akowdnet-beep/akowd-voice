@@ -54,8 +54,8 @@ class MainActivity:Activity(){
  private fun btn(t:String,c:Int=green)=Button(this).apply{text=t;textSize=16f;setTextColor(Color.WHITE);background=bgc(c);isAllCaps=false;layoutParams=LinearLayout.LayoutParams(-1,dp(52)).apply{setMargins(dp(6),dp(5),dp(6),dp(5))}}
  private fun edit(h:String,phone:Boolean=false)=EditText(this).apply{hint=h;textSize=18f;gravity=Gravity.CENTER;background=bgc(Color.WHITE);setPadding(dp(14),dp(12),dp(14),dp(12));layoutParams=LinearLayout.LayoutParams(-1,dp(56)).apply{setMargins(dp(6),dp(5),dp(6),dp(5))};if(phone){inputType=InputType.TYPE_CLASS_PHONE;textDirection=View.TEXT_DIRECTION_LTR}}
  private fun col()=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(dp(16),dp(12),dp(16),dp(16))}
- private fun scroll(v:View)=ScrollView(this).apply{setBackgroundColor(bg);addView(v);layoutParams=LinearLayout.LayoutParams(-1,0,1f)}
- private fun toast(t:String)=Toast.makeText(this,t,Toast.LENGTH_LONG).show()
+ private fun scroll(v:View)=ScrollView(this).apply{setBackgroundColor(bg);addView(v);layoutParams=FrameLayout.LayoutParams(-1,-1)}
+ private fun applySafeAreas(root:View){root.setOnApplyWindowInsetsListener{v,insets->if(android.os.Build.VERSION.SDK_INT>=30){val b=insets.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout());v.setPadding(b.left,b.top,b.right,b.bottom)}else{v.setPadding(insets.systemWindowInsetLeft,insets.systemWindowInsetTop,insets.systemWindowInsetRight,insets.systemWindowInsetBottom)};insets};root.requestApplyInsets()};private fun toast(t:String)=Toast.makeText(this,t,Toast.LENGTH_LONG).show()
  override fun onCreate(b:Bundle?){
   super.onCreate(b)
   if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED)requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO),1)
@@ -118,7 +118,7 @@ class MainActivity:Activity(){
   tabBtns=labels.mapIndexed{i,l->Button(this).apply{text=l;textSize=14f;isAllCaps=false;layoutParams=LinearLayout.LayoutParams(0,dp(64),1f).apply{setMargins(dp(3),0,dp(3),0)};setOnClickListener{showTab(i)}}}
   tabBtns.forEach{bottom.addView(it)}
   val root=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setBackgroundColor(bg);addView(content);addView(bottom)}
-  setContentView(root);showTab(1);renderContacts();renderHistory();signIn()
+  applySafeAreas(root);setContentView(root);showTab(1);renderContacts();renderHistory();signIn()
  }
  private fun showTab(i:Int){panels.forEachIndexed{j,p->p.visibility=if(j==i)View.VISIBLE else View.GONE};tabBtns.forEachIndexed{j,b->b.background=bgc(if(j==i)green else Color.WHITE);b.setTextColor(if(j==i)Color.WHITE else dark)}}
  private fun signIn(){val u=auth.currentUser;if(u!=null){uid=u.uid;ensureNumber()}else auth.signInAnonymously().addOnSuccessListener{uid=it.user!!.uid;ensureNumber()}.addOnFailureListener{status.text="فشل تسجيل الدخول: ${it.message}"}}

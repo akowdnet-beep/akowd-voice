@@ -150,11 +150,11 @@ class MainActivity:Activity(){
  private fun ensureFactory(){
   if(factory!=null)return
   PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(this).createInitializationOptions())
-  val adm=JavaAudioDeviceModule.builder(this){
-   setUseHardwareAcousticEchoCanceler(true)
-   setUseHardwareNoiseSuppressor(true)
-   setAudioSource(android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION)
-  }.createAudioDeviceModule()
+  val adm=JavaAudioDeviceModule.builder(this)
+   .setUseHardwareAcousticEchoCanceler(true)
+   .setUseHardwareNoiseSuppressor(true)
+   .setAudioSource(android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION)
+   .createAudioDeviceModule()
   factory=PeerConnectionFactory.builder().setAudioDeviceModule(adm).createPeerConnectionFactory()
  }
  private fun audioConstraints()=MediaConstraints().apply{

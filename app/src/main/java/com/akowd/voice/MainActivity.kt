@@ -149,7 +149,7 @@ class MainActivity:Activity(){
  }
  private fun ensureFactory(){
   if(factory!=null)return
-  PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(this).createInitializationOptions())
+  PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(this){}.createInitializationOptions())
   val adm=JavaAudioDeviceModule.builder(this)
    .setUseHardwareAcousticEchoCanceler(true)
    .setUseHardwareNoiseSuppressor(true)

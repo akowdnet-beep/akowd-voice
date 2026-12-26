@@ -140,13 +140,6 @@ class MainActivity:Activity(){
  }
  private fun withMic(action:()->Unit){
   if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)action()
-  else{pending=action;requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO),1)}
- }
- override fun onRequestPermissionsResult(code:Int,perms:Array<out String>,res:IntArray){
-  super.onRequestPermissionsResult(code,perms,res)
-  if(res.isNotEmpty()&&res[0]==PackageManager.PERMISSION_GRANTED)pending?.invoke() else toast("يلزم إذن الميكروفون للمكالمات")
-  val opts=PeerConnectionFactory.InitializationOptions.builder(this).createInitializationOptions()
- }
  private fun ensureFactory(){if(factory==null)factory=WebRtcFactory.create(this)}
  private fun audioConstraints()=MediaConstraints().apply{
   mandatory.add(MediaConstraints.KeyValuePair("googEchoCancellation","true"))

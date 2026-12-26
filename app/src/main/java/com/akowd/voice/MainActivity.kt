@@ -145,11 +145,12 @@ class MainActivity:Activity(){
  override fun onRequestPermissionsResult(code:Int,perms:Array<out String>,res:IntArray){
   super.onRequestPermissionsResult(code,perms,res)
   if(res.isNotEmpty()&&res[0]==PackageManager.PERMISSION_GRANTED)pending?.invoke() else toast("يلزم إذن الميكروفون للمكالمات")
-  pending=null
+  val opts=PeerConnectionFactory.InitializationOptions.builder(this).createInitializationOptions()
  }
  private fun ensureFactory(){
   if(factory!=null)return
-  PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(this){}.createInitializationOptions())
+  val opts=PeerConnectionFactory.InitializationOptions.builder(this).createInitializationOptions()
+  PeerConnectionFactory::class.java.getMethod("initialize",opts.javaClass).invoke(null,opts)
   val adm=JavaAudioDeviceModule.builder(this)
    .setUseHardwareAcousticEchoCanceler(true)
    .setUseHardwareNoiseSuppressor(true)
